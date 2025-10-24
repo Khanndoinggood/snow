@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Snowfall</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #0a2e38, #1c5a72);
+            font-family: 'Arial', sans-serif;
+            color: white;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            max-width: 90%;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff3333;
+            color: #ffcc00;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #aaffaa;
+        }
+        
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .house {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 150px;
+            background: #8B4513;
+            z-index: 5;
+        }
+        
+        .roof {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-bottom: 80px solid #8B0000;
+        }
+        
+        .door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 70px;
+            background: #5D4037;
+        }
+        
+        .window {
+            position: absolute;
+            top: 40px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: #FFD700;
+            border-radius: 50%;
+        }
+        
+        .window:nth-child(2) {
+            left: auto;
+            right: 30px;
+        }
+        
+        .tree {
+            position: absolute;
+            bottom: 50px;
+            left: 20%;
+            width: 60px;
+            height: 100px;
+            background: #006400;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+        
+        .tree:nth-child(2) {
+            left: auto;
+            right: 20%;
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: white;
+            z-index: 4;
+        }
+        
+        .snowman {
+            position: absolute;
+            bottom: 50px;
+            left: 70%;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+        
+        .snowball {
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .snowball.large {
+            width: 60px;
+            height: 60px;
+            bottom: 0;
+        }
+        
+        .snowball.medium {
+            width: 45px;
+            height: 45px;
+            bottom: 50px;
+        }
+        
+        .snowball.small {
+            width: 30px;
+            height: 30px;
+            bottom: 85px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #c41e3a;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #8B0000;
+        }
+        
+        button:hover {
+            background: #ff3333;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #8B0000;
+        }
+        
+        button:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .instructions {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 300px;
+            z-index: 10;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+        
+        .instructions p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #ffcc00;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .scene {
+                height: 300px;
+            }
+            
+            .house {
+                width: 150px;
+                height: 120px;
+            }
+            
+            .roof {
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+                border-bottom: 60px solid #8B0000;
+                bottom: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❄️ Christmas Snowfall ❄️</h1>
+        <p class="subtitle">Enjoy a peaceful winter scene with falling snow</p>
+        
+        <div class="scene">
+            <div class="roof"></div>
+            <div class="house">
+                <div class="door"></div>
+                <div class="window"></div>
+                <div class="window"></div>
+            </div>
+            <div class="tree"></div>
+            <div class="tree"></div>
+            <div class="snowman">
+                <div class="snowball small"></div>
+                <div class="snowball medium"></div>
+                <div class="snowball large"></div>
+            </div>
+            <div class="ground"></div>
+        </div>
+        
+        <p class="message">Merry Christmas and Happy Holidays!</p>
+        
+        <div class="controls">
+            <button id="moreSnowBtn">More Snow</button>
+            <button id="lessSnowBtn">Less Snow</button>
+            <button id="windBtn">Toggle Wind</button>
+            <button id="blizzardBtn">Blizzard Mode</button>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h3>How to Use:</h3>
+        <p>• Watch the peaceful snowfall</p>
+        <p>• Click "More Snow" to increase snowfall</p>
+        <p>• Click "Less Snow" to decrease snowfall</p>
+        <p>• Toggle wind effects on/off</p>
+        <p>• Try blizzard mode for intense snow</p>
+    </div>
+    
+    <canvas id="snowCanvas"></canvas>
+    
+    <script>
+        // Get the canvas and context
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas dimensions to match window
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Snowflake array
+        let snowflakes = [];
+        let wind = 0;
+        let windDirection = 1;
+        let windChangeCounter = 0;
+        let snowIntensity = 150; // Number of snowflakes
+        
+        // Snowflake class
+        class Snowflake {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4 + 1;
+                this.speed = Math.random() * 2 + 1;
+                this.windEffect = Math.random() * 0.5;
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.wobble = Math.random() * 0.02;
+                this.wobbleX = 0;
+            }
+            
+            update() {
+                this.y += this.speed;
+                this.wobbleX += this.wobble;
+                this.x += Math.sin(this.wobbleX) * 0.5 + wind * this.windEffect;
+                
+                // If snowflake goes below screen, reset it to the top
+                if (this.y > canvas.height) {
+                    this.y = 0;
+                    this.x = Math.random() * canvas.width;
+                }
+                
+                // If snowflake goes off the side, wrap around
+                if (this.x > canvas.width) {
+                    this.x = 0;
+                } else if (this.x < 0) {
+                    this.x = canvas.width;
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+        
+        // Create initial snowflakes
+        function createSnowflakes() {
+            snowflakes = [];
+            for (let i = 0; i < snowIntensity; i++) {
+                snowflakes.push(new Snowflake());
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            // Clear canvas with a semi-transparent overlay for trailing effect
+            ctx.fillStyle = 'rgba(10, 46, 56, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update wind effect occasionally
+            windChangeCounter++;
+            if (windChangeCounter > 100) {
+                wind = (Math.random() - 0.5) * 2;
+                windChangeCounter = 0;
+            }
+            
+            // Update and draw all snowflakes
+            snowflakes.forEach(snowflake => {
+                snowflake.update();
+                snowflake.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Increase snow intensity
+        function moreSnow() {
+            snowIntensity = Math.min(snowIntensity + 50, 500);
+            createSnowflakes();
+        }
+        
+        // Decrease snow intensity
+        function lessSnow() {
+            snowIntensity = Math.max(snowIntensity - 50, 50);
+            createSnowflakes();
+        }
+        
+        // Toggle wind effect
+        function toggleWind() {
+            if (wind === 0) {
+                wind = 1;
+            } else {
+                wind = 0;
+            }
+        }
+        
+        // Blizzard mode
+        function blizzardMode() {
+            snowIntensity = 300;
+            wind = 3;
+            createSnowflakes();
+            
+            // Return to normal after 5 seconds
+            setTimeout(() => {
+                snowIntensity = 150;
+                wind = 0;
+                createSnowflakes();
+            }, 5000);
+        }
+        
+        // Event listeners
+        document.getElementById('moreSnowBtn').addEventListener('click', moreSnow);
+        document.getElementById('lessSnowBtn').addEventListener('click', lessSnow);
+        document.getElementById('windBtn').addEventListener('click', toggleWind);
+        document.getElementById('blizzardBtn').addEventListener('click', blizzardMode);
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            createSnowflakes();
+        });
+        
+        // Initialize and start animation
+        createSnowflakes();
+        animate();
+        
+        // Add some random snowflake creation for a more dynamic effect
+        setInterval(() => {
+            if (snowflakes.length < snowIntensity) {
+                snowflakes.push(new Snowflake());
+            }
+        }, 100);
+    </script>
+</body>
+</html>
