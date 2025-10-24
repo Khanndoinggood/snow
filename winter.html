@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Mountain Scene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #1a2a3a, #4a6a8a);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 20;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            max-width: 90%;
+            backdrop-filter: blur(5px);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #4a9fff;
+            color: #e6f7ff;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #cce7ff;
+        }
+        
+        .scene-container {
+            position: relative;
+            width: 90vw;
+            max-width: 1000px;
+            height: 70vh;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #2c3e50, #4a6a8a, #7ba7cc);
+        }
+        
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 300px solid #3a4a5a;
+            z-index: 5;
+        }
+        
+        .mountain-1 {
+            left: 5%;
+            border-bottom: 280px solid #2c3e50;
+        }
+        
+        .mountain-2 {
+            left: 25%;
+            border-bottom: 320px solid #34495e;
+        }
+        
+        .mountain-3 {
+            right: 15%;
+            border-bottom: 260px solid #2c3e50;
+        }
+        
+        .mountain-4 {
+            right: 5%;
+            border-bottom: 300px solid #3a4a5a;
+        }
+        
+        .mountain-cap {
+            position: absolute;
+            bottom: 300px;
+            width: 0;
+            height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 80px solid white;
+            z-index: 6;
+        }
+        
+        .mountain-1 .mountain-cap {
+            bottom: 280px;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 60px solid white;
+        }
+        
+        .mountain-2 .mountain-cap {
+            bottom: 320px;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-bottom: 70px solid white;
+        }
+        
+        .mountain-3 .mountain-cap {
+            bottom: 260px;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-bottom: 50px solid white;
+        }
+        
+        .mountain-4 .mountain-cap {
+            bottom: 300px;
+        }
+        
+        .field {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to bottom, #5d8aa8, #8fb0c9);
+            z-index: 7;
+        }
+        
+        .snow-field {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20%;
+            background: white;
+            z-index: 8;
+        }
+        
+        .house {
+            position: absolute;
+            bottom: 20%;
+            left: 15%;
+            width: 120px;
+            height: 90px;
+            background: #8B4513;
+            z-index: 10;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .roof {
+            position: absolute;
+            bottom: 90px;
+            left: -10px;
+            width: 140px;
+            height: 0;
+            border-left: 70px solid transparent;
+            border-right: 70px solid transparent;
+            border-bottom: 60px solid #8B0000;
+        }
+        
+        .roof-snow {
+            position: absolute;
+            bottom: 60px;
+            left: 10px;
+            width: 100px;
+            height: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            background: #5D4037;
+        }
+        
+        .window {
+            position: absolute;
+            top: 25px;
+            left: 20px;
+            width: 25px;
+            height: 25px;
+            background: #FFD700;
+            border-radius: 50%;
+        }
+        
+        .window:nth-child(2) {
+            left: auto;
+            right: 20px;
+        }
+        
+        .chimney {
+            position: absolute;
+            bottom: 70px;
+            right: 20px;
+            width: 15px;
+            height: 40px;
+            background: #7a7a7a;
+            z-index: 11;
+        }
+        
+        .smoke {
+            position: absolute;
+            bottom: 110px;
+            right: 15px;
+            width: 20px;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: smoke 4s infinite;
+        }
+        
+        @keyframes smoke {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-50px) scale(2); opacity: 0; }
+        }
+        
+        .tree {
+            position: absolute;
+            bottom: 20%;
+            width: 50px;
+            height: 80px;
+            background: #006400;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 9;
+        }
+        
+        .tree-1 {
+            left: 30%;
+        }
+        
+        .tree-2 {
+            left: 40%;
+            height: 100px;
+            width: 60px;
+        }
+        
+        .tree-3 {
+            left: 50%;
+            height: 70px;
+            width: 45px;
+        }
+        
+        .tree-4 {
+            right: 25%;
+            height: 90px;
+            width: 55px;
+        }
+        
+        .tree-5 {
+            right: 15%;
+            height: 110px;
+            width: 65px;
+        }
+        
+        .lift {
+            position: absolute;
+            top: 40%;
+            left: -100px;
+            width: 100px;
+            height: 80px;
+            z-index: 15;
+            animation: liftMove 25s linear infinite;
+        }
+        
+        .cable {
+            position: absolute;
+            top: 45%;
+            width: 100%;
+            height: 2px;
+            background: #333;
+            z-index: 14;
+        }
+        
+        .cable-car {
+            position: absolute;
+            width: 80px;
+            height: 60px;
+            background: #c41e3a;
+            border-radius: 10px 10px 0 0;
+            z-index: 16;
+        }
+        
+        .car-window {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            background: #aaffff;
+            border-radius: 50%;
+        }
+        
+        .car-window:nth-child(2) {
+            left: 30px;
+        }
+        
+        .car-window:nth-child(3) {
+            left: 50px;
+        }
+        
+        .lift-pole {
+            position: absolute;
+            top: 60px;
+            left: 40px;
+            width: 4px;
+            height: 40px;
+            background: #333;
+        }
+        
+        @keyframes liftMove {
+            0% { left: -100px; }
+            100% { left: 100%; }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #2c5e8e;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 0 #1c3a5a;
+        }
+        
+        button:hover {
+            background: #3a7bb8;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1c3a5a;
+        }
+        
+        button:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .instructions {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 300px;
+            z-index: 20;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #aaffff;
+        }
+        
+        .instructions p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .scene-container {
+                height: 60vh;
+            }
+            
+            .house {
+                left: 10%;
+                width: 80px;
+                height: 60px;
+            }
+            
+            .roof {
+                bottom: 60px;
+                left: -5px;
+                width: 90px;
+                border-left: 45px solid transparent;
+                border-right: 45px solid transparent;
+                border-bottom: 40px solid #8B0000;
+            }
+            
+            .roof-snow {
+                bottom: 40px;
+                left: 5px;
+                width: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❄️ Winter Mountain Scene ❄️</h1>
+        <p class="subtitle">A peaceful winter landscape with a cable car</p>
+        
+        <div class="scene-container">
+            <div class="scene">
+                <div class="mountain mountain-1">
+                    <div class="mountain-cap"></div>
+                </div>
+                <div class="mountain mountain-2">
+                    <div class="mountain-cap"></div>
+                </div>
+                <div class="mountain mountain-3">
+                    <div class="mountain-cap"></div>
+                </div>
+                <div class="mountain mountain-4">
+                    <div class="mountain-cap"></div>
+                </div>
+                
+                <div class="cable"></div>
+                <div class="lift">
+                    <div class="cable-car">
+                        <div class="car-window"></div>
+                        <div class="car-window"></div>
+                        <div class="car-window"></div>
+                    </div>
+                    <div class="lift-pole"></div>
+                </div>
+                
+                <div class="field"></div>
+                <div class="snow-field"></div>
+                
+                <div class="house">
+                    <div class="roof">
+                        <div class="roof-snow"></div>
+                    </div>
+                    <div class="door"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="chimney"></div>
+                    <div class="smoke"></div>
+                </div>
+                
+                <div class="tree tree-1"></div>
+                <div class="tree tree-2"></div>
+                <div class="tree tree-3"></div>
+                <div class="tree tree-4"></div>
+                <div class="tree tree-5"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="snowBtn">Toggle Snow</button>
+            <button id="dayNightBtn">Day/Night</button>
+            <button id="liftSpeedBtn">Change Lift Speed</button>
+            <button id="smokeBtn">Toggle Smoke</button>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h3>Winter Scene Features:</h3>
+        <p>• Snow-capped mountains in the background</p>
+        <p>• Cozy cabin with smoking chimney</p>
+        <p>• Pine trees covered in snow</p>
+        <p>• Cable car moving across the scene</p>
+        <p>• Interactive controls to modify the scene</p>
+    </div>
+    
+    <canvas id="snowCanvas"></canvas>
+    
+    <script>
+        // Get the canvas and context
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas dimensions to match window
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Snowflake array
+        let snowflakes = [];
+        let snowing = true;
+        let isDay = true;
+        let liftSpeed = 25;
+        let smokeVisible = true;
+        
+        // Snowflake class
+        class Snowflake {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4 + 1;
+                this.speed = Math.random() * 2 + 1;
+                this.windEffect = Math.random() * 0.5;
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.wobble = Math.random() * 0.02;
+                this.wobbleX = 0;
+            }
+            
+            update() {
+                this.y += this.speed;
+                this.wobbleX += this.wobble;
+                this.x += Math.sin(this.wobbleX) * 0.5;
+                
+                // If snowflake goes below screen, reset it to the top
+                if (this.y > canvas.height) {
+                    this.y = 0;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+        
+        // Create initial snowflakes
+        function createSnowflakes() {
+            snowflakes = [];
+            for (let i = 0; i < 200; i++) {
+                snowflakes.push(new Snowflake());
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            // Clear canvas with a semi-transparent overlay for trailing effect
+            ctx.fillStyle = isDay ? 'rgba(26, 42, 58, 0.1)' : 'rgba(10, 20, 30, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update and draw all snowflakes if snowing
+            if (snowing) {
+                snowflakes.forEach(snowflake => {
+                    snowflake.update();
+                    snowflake.draw();
+                });
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Toggle snowfall
+        function toggleSnow() {
+            snowing = !snowing;
+            document.getElementById('snowBtn').textContent = snowing ? 'Stop Snow' : 'Start Snow';
+        }
+        
+        // Toggle day/night
+        function toggleDayNight() {
+            isDay = !isDay;
+            const scene = document.querySelector('.scene');
+            const subtitle = document.querySelector('.subtitle');
+            
+            if (isDay) {
+                scene.style.background = 'linear-gradient(to bottom, #2c3e50, #4a6a8a, #7ba7cc)';
+                subtitle.textContent = 'A peaceful winter landscape with a cable car';
+            } else {
+                scene.style.background = 'linear-gradient(to bottom, #0f1a24, #2c3e50, #4a6a8a)';
+                subtitle.textContent = 'A peaceful winter night with a cable car';
+            }
+            
+            document.getElementById('dayNightBtn').textContent = isDay ? 'Switch to Night' : 'Switch to Day';
+        }
+        
+        // Change lift speed
+        function changeLiftSpeed() {
+            const lift = document.querySelector('.lift');
+            
+            if (liftSpeed === 25) {
+                liftSpeed = 40;
+                lift.style.animationDuration = '15s';
+            } else if (liftSpeed === 40) {
+                liftSpeed = 60;
+                lift.style.animationDuration = '40s';
+            } else {
+                liftSpeed = 25;
+                lift.style.animationDuration = '25s';
+            }
+            
+            document.getElementById('liftSpeedBtn').textContent = `Lift Speed: ${liftSpeed === 25 ? 'Normal' : liftSpeed === 40 ? 'Fast' : 'Slow'}`;
+        }
+        
+        // Toggle smoke
+        function toggleSmoke() {
+            smokeVisible = !smokeVisible;
+            const smoke = document.querySelector('.smoke');
+            smoke.style.display = smokeVisible ? 'block' : 'none';
+            document.getElementById('smokeBtn').textContent = smokeVisible ? 'Hide Smoke' : 'Show Smoke';
+        }
+        
+        // Event listeners
+        document.getElementById('snowBtn').addEventListener('click', toggleSnow);
+        document.getElementById('dayNightBtn').addEventListener('click', toggleDayNight);
+        document.getElementById('liftSpeedBtn').addEventListener('click', changeLiftSpeed);
+        document.getElementById('smokeBtn').addEventListener('click', toggleSmoke);
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            createSnowflakes();
+        });
+        
+        // Initialize and start animation
+        createSnowflakes();
+        animate();
+        
+        // Add some random snowflake creation for a more dynamic effect
+        setInterval(() => {
+            if (snowing && snowflakes.length < 250) {
+                snowflakes.push(new Snowflake());
+            }
+        }, 500);
+    </script>
+</body>
+</html>
